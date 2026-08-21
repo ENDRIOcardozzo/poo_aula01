@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EXE7 - Carrinho</title>
+</head>
+
+<body>
+
+    <h1>EXE7 - Carrinho de Compras</h1>
+
+    <a href="index.html">Voltar</a>
+
+    <script>
+
+        class Produto {
+
+            constructor(
+                id,
+                nome,
+                preco,
+                estoque
+            ) {
+
+                this.id = id;
+
+                this.nome = nome;
+
+                this.preco = preco;
+
+                this.estoque = estoque;
+
+            }
+
+        }
+
+
+        class Carrinho {
+
+            constructor() {
+
+                this.itens = [];
+
+            }
+
+            adicionarProduto(
+                produto,
+                quantidade
+            ) {
+
+                if (
+                    quantidade <= produto.estoque
+                ) {
+
+                    produto.estoque -= quantidade;
+
+                    this.itens.push({
+
+                        produto: produto,
+
+                        quantidade: quantidade
+
+                    });
+
+                    console.log(
+                        `${quantidade}x ${produto.nome} adicionado ao carrinho.`
+                    );
+
+                    console.log(
+                        `Estoque restante: ${produto.estoque}`
+                    );
+
+                } else {
+
+                    console.log(
+                        `Erro: estoque insuficiente.`
+                    );
+
+                    console.log(
+                        `Quantidade disponível: ${produto.estoque}`
+                    );
+
+                }
+
+            }
+
+        }
+
+
+        let produto1 = new Produto(
+            1,
+            "Teclado Mecânico",
+            250,
+            10
+        );
+
+
+        let carrinho =
+            new Carrinho();
+
+
+        console.log("===== EXE7 =====");
+
+        carrinho.adicionarProduto(
+            produto1,
+            3
+        );
+
+        carrinho.adicionarProduto(
+            produto1,
+            20
+        );
+
+    </script>
+
+</body>
+
+</html>

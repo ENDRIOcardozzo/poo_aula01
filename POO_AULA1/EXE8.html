@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EXE8 - RPG</title>
+</head>
+
+<body>
+
+    <h1>EXE8 - Personagem de RPG</h1>
+
+    <a href="index.html">Voltar</a>
+
+    <script>
+
+        class Personagem {
+
+            constructor(
+                nome,
+                vida = 100,
+                ataque = 15
+            ) {
+
+                this.nome = nome;
+
+                this.vida = vida;
+
+                this.ataque = ataque;
+
+            }
+
+            atacar(alvo) {
+
+                if (this.vida <= 0) {
+
+                    console.log(
+                        `${this.nome} não pode realizar ataques.`
+                    );
+
+                    return;
+
+                }
+
+
+                alvo.vida -= this.ataque;
+
+
+                if (alvo.vida < 0) {
+
+                    alvo.vida = 0;
+
+                }
+
+
+                console.log(
+                    `${this.nome} atacou ${alvo.nome}.`
+                );
+
+                console.log(
+                    `Vida de ${alvo.nome}: ${alvo.vida}`
+                );
+
+
+                if (alvo.vida <= 0) {
+
+                    console.log(
+                        `${alvo.nome} foi derrotado!`
+                    );
+
+                }
+
+            }
+
+        }
+
+
+        let personagem1 =
+            new Personagem(
+                "Herói",
+                100,
+                30
+            );
+
+
+        let personagem2 =
+            new Personagem(
+                "Inimigo",
+                80,
+                15
+            );
+
+
+        console.log("===== EXE8 =====");
+
+        personagem1.atacar(personagem2);
+
+        personagem1.atacar(personagem2);
+
+        personagem1.atacar(personagem2);
+
+    </script>
+
+</body>
+
+</html>

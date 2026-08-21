@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EXE4 - Pedido</title>
+</head>
+
+<body>
+
+    <h1>EXE4 - Pedido de Lanchonete</h1>
+
+    <a href="index.html">Voltar</a>
+
+    <script>
+
+        class Pedido {
+
+            constructor(numeroPedido) {
+
+                this.numeroPedido = numeroPedido;
+
+                this.itens = [];
+
+            }
+
+            adicionarItem(nome, preco) {
+
+                this.itens.push({
+
+                    nome: nome,
+
+                    preco: preco
+
+                });
+
+            }
+
+            calcularTotal() {
+
+                let total = 0;
+
+                for (let item of this.itens) {
+
+                    total += item.preco;
+
+                }
+
+                return total;
+
+            }
+
+            resumoPedido() {
+
+                console.log(
+                    `Pedido Nº ${this.numeroPedido}`
+                );
+
+                console.log("Itens:");
+
+                for (let item of this.itens) {
+
+                    console.log(
+                        `${item.nome} - R$ ${item.preco.toFixed(2)}`
+                    );
+
+                }
+
+                console.log(
+                    `Total: R$ ${this.calcularTotal().toFixed(2)}`
+                );
+
+            }
+
+        }
+
+
+        let pedido = new Pedido(1);
+
+
+        console.log("===== EXE4 =====");
+
+        pedido.adicionarItem(
+            "Hambúrguer",
+            20
+        );
+
+        pedido.adicionarItem(
+            "Batata Frita",
+            10
+        );
+
+        pedido.adicionarItem(
+            "Refrigerante",
+            7
+        );
+
+        pedido.resumoPedido();
+
+    </script>
+
+</body>
+
+</html>

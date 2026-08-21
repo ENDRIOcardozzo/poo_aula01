@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EXE3 - Aluno</title>
+</head>
+
+<body>
+
+    <h1>EXE3 - Sistema de Avaliação</h1>
+
+    <a href="index.html">Voltar</a>
+
+    <script>
+
+        class Aluno {
+
+            constructor(nome) {
+
+                this.nome = nome;
+
+                this.notas = [];
+
+            }
+
+            adicionarNota(nota) {
+
+                this.notas.push(nota);
+
+            }
+
+            calcularMedia() {
+
+                if (this.notas.length === 0) {
+
+                    return 0;
+
+                }
+
+                let soma = 0;
+
+                for (let nota of this.notas) {
+
+                    soma += nota;
+
+                }
+
+                return soma / this.notas.length;
+
+            }
+
+            verificarAprovacao() {
+
+                let media = this.calcularMedia();
+
+                console.log(
+                    `Aluno: ${this.nome}`
+                );
+
+                console.log(
+                    `Média: ${media.toFixed(2)}`
+                );
+
+
+                if (media >= 7) {
+
+                    console.log("Aprovado");
+
+                } else if (media >= 5) {
+
+                    console.log("Em Recuperação");
+
+                } else {
+
+                    console.log("Reprovado");
+
+                }
+
+            }
+
+        }
+
+
+        let aluno = new Aluno("Nikolas");
+
+
+        console.log("===== EXE3 =====");
+
+        aluno.adicionarNota(8);
+
+        aluno.adicionarNota(7);
+
+        aluno.adicionarNota(9);
+
+        aluno.verificarAprovacao();
+
+    </script>
+
+</body>
+
+</html>

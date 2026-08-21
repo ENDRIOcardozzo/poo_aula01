@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EXE5 - Frota</title>
+</head>
+
+<body>
+
+    <h1>EXE5 - Frota de Veículos</h1>
+
+    <a href="index.html">Voltar</a>
+
+    <script>
+
+        class Carro {
+
+            constructor(
+                marca,
+                modelo,
+                ano,
+                preco
+            ) {
+
+                this.marca = marca;
+
+                this.modelo = modelo;
+
+                this.ano = ano;
+
+                this.preco = preco;
+
+            }
+
+        }
+
+
+        let frota = [
+
+            new Carro(
+                "Toyota",
+                "Corolla",
+                2024,
+                150000
+            ),
+
+            new Carro(
+                "Honda",
+                "Civic",
+                2023,
+                140000
+            ),
+
+            new Carro(
+                "Volkswagen",
+                "Golf",
+                2020,
+                100000
+            ),
+
+            new Carro(
+                "Chevrolet",
+                "Onix",
+                2022,
+                85000
+            ),
+
+            new Carro(
+                "Ford",
+                "Mustang",
+                2021,
+                300000
+            )
+
+        ];
+
+
+        function filtrarCarrosPorAno(
+            frota,
+            anoMinimo
+        ) {
+
+            return frota.filter(
+                carro => carro.ano >= anoMinimo
+            );
+
+        }
+
+
+        function calcularValorTotalFrota(
+            frota
+        ) {
+
+            let total = 0;
+
+            for (let carro of frota) {
+
+                total += carro.preco;
+
+            }
+
+            return total;
+
+        }
+
+
+        console.log("===== EXE5 =====");
+
+        console.log(
+            "Carros a partir de 2022:"
+        );
+
+        console.log(
+            filtrarCarrosPorAno(
+                frota,
+                2022
+            )
+        );
+
+        console.log(
+            `Valor total da frota: R$ ${
+                calcularValorTotalFrota(frota).toFixed(2)
+            }`
+        );
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EXE2 - Termostato</title>
+</head>
+
+<body>
+
+    <h1>EXE2 - Termostato</h1>
+
+    <a href="index.html">Voltar</a>
+
+    <script>
+
+        class Termostato {
+
+            constructor(temperatura = 20) {
+
+                this.temperatura = temperatura;
+
+            }
+
+            aumentarTemp() {
+
+                if (this.temperatura < 35) {
+
+                    this.temperatura++;
+
+                } else {
+
+                    console.log(
+                        "Limite máximo de 35°C atingido."
+                    );
+
+                    this.temperatura = 35;
+
+                }
+
+            }
+
+            diminuirTemp() {
+
+                if (this.temperatura > 10) {
+
+                    this.temperatura--;
+
+                } else {
+
+                    console.log(
+                        "Limite mínimo de 10°C atingido."
+                    );
+
+                    this.temperatura = 10;
+
+                }
+
+            }
+
+            status() {
+
+                console.log(
+                    `Temperatura atual: ${this.temperatura}°C`
+                );
+
+            }
+
+        }
+
+
+        let termostato = new Termostato(20);
+
+
+        console.log("===== EXE2 =====");
+
+        termostato.status();
+
+        termostato.aumentarTemp();
+
+        termostato.aumentarTemp();
+
+        termostato.status();
+
+        termostato.diminuirTemp();
+
+        termostato.status();
+
+    </script>
+
+</body>
+
+</html>

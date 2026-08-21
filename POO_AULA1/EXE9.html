@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EXE9 - Tarefas</title>
+</head>
+
+<body>
+
+    <h1>EXE9 - Sistema de Tarefas</h1>
+
+    <a href="index.html">Voltar</a>
+
+    <script>
+
+        class Tarefa {
+
+            constructor(descricao) {
+
+                this.descricao = descricao;
+
+                this.concluida = false;
+
+            }
+
+            concluir() {
+
+                this.concluida = true;
+
+            }
+
+            reabrir() {
+
+                this.concluida = false;
+
+            }
+
+        }
+
+
+        class GerenciadorDeTarefas {
+
+            constructor() {
+
+                this.tarefas = [];
+
+            }
+
+            adicionarTarefa(descricao) {
+
+                this.tarefas.push(
+                    new Tarefa(descricao)
+                );
+
+            }
+
+            listarPendentes() {
+
+                console.log(
+                    "===== TAREFAS PENDENTES ====="
+                );
+
+                for (let tarefa of this.tarefas) {
+
+                    if (!tarefa.concluida) {
+
+                        console.log(
+                            `- ${tarefa.descricao}`
+                        );
+
+                    }
+
+                }
+
+            }
+
+            obterEstatisticas() {
+
+                let total =
+                    this.tarefas.length;
+
+
+                let concluidas =
+                    this.tarefas.filter(
+                        tarefa =>
+                            tarefa.concluida
+                    ).length;
+
+
+                let porcentagem =
+                    total > 0
+                        ? (concluidas / total) * 100
+                        : 0;
+
+
+                console.log(
+                    `Total de tarefas: ${total}`
+                );
+
+                console.log(
+                    `Tarefas concluídas: ${concluidas}`
+                );
+
+                console.log(
+                    `${porcentagem.toFixed(0)}% das tarefas concluídas`
+                );
+
+            }
+
+        }
+
+
+        let gerenciador =
+            new GerenciadorDeTarefas();
+
+
+        console.log("===== EXE9 =====");
+
+
+        gerenciador.adicionarTarefa(
+            "Fazer atividade"
+        );
+
+        gerenciador.adicionarTarefa(
+            "Estudar JavaScript"
+        );
+
+        gerenciador.adicionarTarefa(
+            "Estudar POO"
+        );
+
+        gerenciador.adicionarTarefa(
+            "Enviar atividade"
+        );
+
+
+        gerenciador.tarefas[0].concluir();
+
+        gerenciador.tarefas[1].concluir();
+
+
+        gerenciador.listarPendentes();
+
+        gerenciador.obterEstatisticas();
+
+    </script>
+
+</body>
+
+</html>

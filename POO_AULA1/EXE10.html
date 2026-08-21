@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EXE10 - Televisão Smart</title>
+</head>
+
+<body>
+
+    <h1>EXE10 - Televisão Smart</h1>
+
+    <a href="index.html">Voltar</a>
+
+    <script>
+
+        class TelevisaoSmart {
+
+            constructor() {
+
+                this.canalAtual = 1;
+
+                this.volume = 10;
+
+                this.ligada = false;
+
+            }
+
+            ligar() {
+
+                this.ligada = true;
+
+                console.log(
+                    "A TV foi ligada."
+                );
+
+            }
+
+            desligar() {
+
+                this.ligada = false;
+
+                console.log(
+                    "A TV foi desligada."
+                );
+
+            }
+
+            aumentarVolume() {
+
+                if (!this.ligada) {
+
+                    console.log(
+                        "A TV está desligada! Ligue-a primeiro."
+                    );
+
+                    return;
+
+                }
+
+
+                if (this.volume < 100) {
+
+                    this.volume++;
+
+                    console.log(
+                        `Volume atual: ${this.volume}`
+                    );
+
+                } else {
+
+                    console.log(
+                        "Volume máximo atingido."
+                    );
+
+                }
+
+            }
+
+            diminuirVolume() {
+
+                if (!this.ligada) {
+
+                    console.log(
+                        "A TV está desligada! Ligue-a primeiro."
+                    );
+
+                    return;
+
+                }
+
+
+                if (this.volume > 0) {
+
+                    this.volume--;
+
+                    console.log(
+                        `Volume atual: ${this.volume}`
+                    );
+
+                } else {
+
+                    console.log(
+                        "Volume mínimo atingido."
+                    );
+
+                }
+
+            }
+
+            mudarCanal(novoCanal) {
+
+                if (!this.ligada) {
+
+                    console.log(
+                        "A TV está desligada! Ligue-a primeiro."
+                    );
+
+                    return;
+
+                }
+
+
+                this.canalAtual =
+                    novoCanal;
+
+
+                console.log(
+                    `Canal atual: ${this.canalAtual}`
+                );
+
+            }
+
+        }
+
+
+        let tv =
+            new TelevisaoSmart();
+
+
+        console.log("===== EXE10 =====");
+
+
+        // Tentando usar a TV desligada
+
+        tv.aumentarVolume();
+
+        tv.mudarCanal(5);
+
+
+        // Ligando a TV
+
+        tv.ligar();
+
+
+        // Alterando volume
+
+        tv.aumentarVolume();
+
+        tv.aumentarVolume();
+
+
+        // Mudando canal
+
+        tv.mudarCanal(5);
+
+
+        // Diminuindo volume
+
+        tv.diminuirVolume();
+
+
+        // Desligando
+
+        tv.desligar();
+
+
+        // Tentando usar desligada
+
+        tv.mudarCanal(10);
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EXE1 - Conta Bancária</title>
+</head>
+
+<body>
+
+    <h1>EXE1 - Conta Bancária</h1>
+
+    <a href="index.html">Voltar</a>
+
+    <script>
+
+        class ContaBancaria {
+
+            constructor(titular, saldoInicial = 0) {
+
+                this.titular = titular;
+                this.saldo = saldoInicial;
+
+            }
+
+            depositar(valor) {
+
+                this.saldo += valor;
+
+                console.log(
+                    `Depósito realizado: R$ ${valor.toFixed(2)}`
+                );
+
+                console.log(
+                    `Saldo atual: R$ ${this.saldo.toFixed(2)}`
+                );
+
+            }
+
+            sacar(valor) {
+
+                if (valor <= this.saldo) {
+
+                    this.saldo -= valor;
+
+                    console.log(
+                        `Saque realizado: R$ ${valor.toFixed(2)}`
+                    );
+
+                    console.log(
+                        `Saldo atual: R$ ${this.saldo.toFixed(2)}`
+                    );
+
+                } else {
+
+                    console.log(
+                        "Saldo insuficiente."
+                    );
+
+                }
+
+            }
+
+        }
+
+
+        let conta = new ContaBancaria(
+            "Nikolas",
+            1000
+        );
+
+
+        console.log("===== EXE1 =====");
+
+        conta.depositar(500);
+
+        conta.depositar(300);
+
+        conta.sacar(400);
+
+        conta.sacar(2000);
+
+    </script>
+
+</body>
+
+</html>
